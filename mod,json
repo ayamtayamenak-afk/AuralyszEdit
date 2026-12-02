@@ -1,0 +1,13 @@
+
+{
+    "geode": "v6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "auralysz.edit",
+    "name": "AuralyszEdit",
+    "version": "v1.0.0",
+    "developer": "auralysz",
+    "description": "Ultimate Geometry Dash Editor Enhancement."
+}
