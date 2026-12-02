@@ -1,0 +1,43 @@
+
+name: Build AuralyszEdit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Android 64-bit
+            os: ubuntu-latest
+            target: Android64
+
+          - name: Windows 64-bit
+            os: windows-latest
+            target: Win64
+
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Geode Mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: ${{ matrix.target }}
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuralyszEdit-${{ matrix.target }}
+          path: ${{ steps.build.outputs.build-output }}/*.geode
+          if-no-files-found: error
